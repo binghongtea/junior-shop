@@ -1,0 +1,7 @@
+# IntelliJ IDEA project settings
+.idea/
+
+# Build output
+target/
+out/
+*.class
