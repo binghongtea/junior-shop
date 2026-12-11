@@ -13,12 +13,23 @@ public class Test8 {
     }
     public static void main(String[] args) {
         try {
-            System.out.println(positiveInt("3"));
-            positiveInt("abc");
+            System.out.println(positiveInt("0"));
+        } catch (IllegalArgumentException e) {
+            System.out.println("输入无效");
+        }
+        try {
+            System.out.println(positiveInt("-2"));
+        } catch (IllegalArgumentException e) {
+            System.out.println("输入无效");
+        }
+        try {
+            System.out.println(positiveInt("5"));
         } catch (IllegalArgumentException e) {
             System.out.println("输入无效");
         }
         Path path = Path.of("learning-data", "order.txt");
+        System.out.println(path.toAbsolutePath());
+        System.out.println(path.isAbsolute());
         try {
             Files.createDirectories(path.getParent());
             String content = "订单1001，数量3，创建时间：" + LocalDateTime.now();
